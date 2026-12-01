@@ -1,9 +1,31 @@
-﻿var gato = new Mascota("firu", 3);
-gato.Presentarme();
+﻿var l1 = new Libro("Cien años de soledad", "García Márquez");
+var l2 = new Libro("El coronel no tiene quien le escriba");
 
-class Mascota(string nombre, int edad)
+l1.Prestar();
+
+Console.WriteLine(l1.Descripcion());
+Console.WriteLine(l2.Descripcion());
+
+
+class Libro
 
 {
-    public void Presentarme() =>
-        Console.WriteLine($"Soy {nombre} y tengo {edad} años");
+private string titulo;
+private string autor;
+private bool prestado;
+
+public Libro(string titulo, string autor)
+{
+   this.titulo = titulo;
+   this.autor = autor;
+}
+
+public Libro(string titulo) : this(titulo, "Anonimo") {}
+public void Prestar() => prestado = true;
+
+public string Descripcion()
+    {
+        var estado = prestado ? "prestado" : "disponible";
+            return $"{titulo} - {autor} [{estado}]";
+    }
 }
