@@ -1,29 +1,18 @@
-﻿var cuenta = new CuentaBancaria {Titular = " Brayan Teran "};
-cuenta.Depositar(500_000m);
-bool ok = cuenta.Retirar(700_000m);
-Console.WriteLine($"{cuenta.Titular} | {cuenta.Saldo} | {ok}");
-cuenta.Retirar(200_000m);
-Console.WriteLine(cuenta.Saldo);
+﻿Console.WriteLine(new Auto("ABC123", 4).Detalle());
+Console.WriteLine(new Moto("XYZ987").Detalle());
 
-class CuentaBancaria
+class Vehiculo(string placa)
 {
-    public string Titular
-    {
-        get; set => field = value?.Trim() ?? "";
-    }= "";
+    protected string Placa { get; } = placa;
+    public string Describir() => $"Vehículo {Placa}";
+}
 
-    public decimal Saldo{get; private set;}
+class Auto(string placa, int puertas) : Vehiculo(placa)
+{
+    public string Detalle() => $"{Describir()} con {puertas} puertas";
+}
 
-    public void Depositar(decimal monto)
-    {
-        if (monto <= 0)
-           throw new ArgumentException("El monto debe de ser mayor que 0");
-           Saldo += monto;
-    }
-
-    public bool Retirar(decimal monto)
-    {
-        if(monto <= 0 || monto > Saldo) return false;
-        Saldo -=  monto; return true;  
-    }
+class Moto(string placa) : Vehiculo(placa)
+{
+    public string Detalle() => $"{Describir()} de dos ruedas";
 }
