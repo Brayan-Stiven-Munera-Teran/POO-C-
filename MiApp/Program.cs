@@ -1,31 +1,29 @@
-﻿var l1 = new Libro("Cien años de soledad", "García Márquez");
-var l2 = new Libro("El coronel no tiene quien le escriba");
+﻿var cuenta = new CuentaBancaria {Titular = " Brayan Teran "};
+cuenta.Depositar(500_000m);
+bool ok = cuenta.Retirar(700_000m);
+Console.WriteLine($"{cuenta.Titular} | {cuenta.Saldo} | {ok}");
+cuenta.Retirar(200_000m);
+Console.WriteLine(cuenta.Saldo);
 
-l1.Prestar();
-
-Console.WriteLine(l1.Descripcion());
-Console.WriteLine(l2.Descripcion());
-
-
-class Libro
-
+class CuentaBancaria
 {
-private string titulo;
-private string autor;
-private bool prestado;
-
-public Libro(string titulo, string autor)
-{
-   this.titulo = titulo;
-   this.autor = autor;
-}
-
-public Libro(string titulo) : this(titulo, "Anonimo") {}
-public void Prestar() => prestado = true;
-
-public string Descripcion()
+    public string Titular
     {
-        var estado = prestado ? "prestado" : "disponible";
-            return $"{titulo} - {autor} [{estado}]";
+        get; set => field = value?.Trim() ?? "";
+    }= "";
+
+    public decimal Saldo{get; private set;}
+
+    public void Depositar(decimal monto)
+    {
+        if (monto <= 0)
+           throw new ArgumentException("El monto debe de ser mayor que 0");
+           Saldo += monto;
+    }
+
+    public bool Retirar(decimal monto)
+    {
+        if(monto <= 0 || monto > Saldo) return false;
+        Saldo -=  monto; return true;  
     }
 }
